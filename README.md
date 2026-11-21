@@ -12,3 +12,11 @@ I used AI to learn how to code in HTML, CSS, JS, and JSON (JSON was used to faci
 
 # PRIVACY NOTICE
 While there is a feature to enter Personal Information, none of the entries are stored or transferred to other people, devices, servers, etc. Also, as mentioned before, you don't need to enter real-life information; you can make them up (i.e. entering a credit card number that's literally just "1984" or entering the expiry date "19/89").
+
+# Shipping History
+<ul>
+  <li><a href="https://stardance.hackclub.com/projects/68717">Stardance</a>
+  Initial creation</li>
+  <li><a href="https://scraps.hackclub.com/projects/599">Scraps</a>
+  Added more products and accepted suggestions by Stardance reviewers</li>
+</ul>

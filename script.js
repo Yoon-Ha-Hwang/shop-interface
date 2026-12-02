@@ -166,18 +166,18 @@ const inventory = [
         88888888
     ),
     new Products( //28
-        "Partner (Business)",
+        "Partner (Business Relations)",
         "OK. So here's the plan. If our partnership generates $10, you get $4 and I get $4. The other $2 is lost to \"taxes\" EVEN THOUGH TAX COLLECTORS DIDN'T DO ANYTHING IN THIS PARTNERSHIP",
         99
     ),
     new Products( //29
         "Partner (Foreign Relations)",
-        "OK. So here's the plan. If our partnership generates $10, you get $4 and I get $4. The other $2 is lost to \"taxes\" EVEN THOUGH TAX COLLECTORS DIDN'T DO ANYTHING IN THIS PARTNERSHIP",
-        99
+        "Prerequisite Required!<br><br>Position 1 in the [Executive Power Ranking] leaderboard in your country",
+        10000000
     ),
     new Products( //30
-        "Partner (Intimate)",
-        "MoM should increase the labour force in this field to increase the supply and solve the scarcity.",
+        "Partner (Intimate Relations)",
+        "I swear, someone is hoarding a lot of them in the open market to create artificial scarcity",
         521
     ),
     new Products( //31
@@ -189,6 +189,61 @@ const inventory = [
         "Brotato Chips",
         "It's just normal chips, what else do you want",
         3
+    ),
+    new Products( //33
+        "Berlin Wall",
+        "Just a thought, it feels like celebrating a failure. A wall is supposed to stand up, not get crumbled into pieces",
+        1600
+    ),
+    new Products( //34
+        "Great Wall",
+        "It defends against the northern invaders",
+        30000
+    ),
+    new Products( //35
+        "Great Green Wall",
+        "It defends against de-forestation and desertification",
+        2000000000
+    ),
+    new Products( //36
+        "Great Fire Wall",
+        "It defends against dangerous things from the west",
+        1
+    ),
+    new Products( //37
+        "Wall Mart",
+        "Our biggest customers include people in the government",
+        100
+    ),
+    new Products( //38
+        "Ultraslop",
+        "You need something more potent than Megaslop? Well...<br><br>The moment the user types \"exe\", it will autocomplete the /execute command, meaning we will dispatch hitmen to /execute them. We will use the computer's cookies to collect information about the user and IP address to track their location.<br><br>We can't really offer anything better because what else can we give you?",
+        25000
+    ),
+    new Products( //39
+        "Lock In Coffee",
+        "Got to grind until you admit \"Midnights become my afternoons\", University, and then National University Hospital",
+        10
+    ),
+    new Products( //40
+        "Me 学",
+        "Erm, does soft ice cream synergise with study sessions?",
+        1
+    ),
+    new Products( //41
+        "Gemini's Sibling",
+        "I mean, Gemini means twin so there's probably another Gemini",
+        7200000
+    ),
+    new Products( //42
+        "Someone else's API key (NOT myki)",
+        "TIME TO BURN 200 BILLION TOKENS",
+        10000
+    ),
+    new Products( //43
+        "ABCs",
+        "You need at least C to do cybersecurity",
+        3500
     ),
 ];
 

@@ -93,7 +93,7 @@ const inventory = [
         500),
     new Products( //13
         "Joke",
-        "It takes longer to generate than to ship, honestly...<br>Non-tranferrable. Any reproduction of the joke is strictly prohibited.",
+        "It takes longer to generate than to ship, honestly...<br><br>Non-tranferrable. Any reproduction of the joke is strictly prohibited.",
         9),
     new Products( //14
         "Microslop",
@@ -107,7 +107,7 @@ const inventory = [
     ),
     new Products( //16
         "Real e-state",
-        "A digital copy of an authentic U.S. state<br><br><small>Drop Rates:<br>CA: 0.001% [Triple Ultra Super Duper Hyper Ultra Rare]<br>NY:0.001% [Triple Ultra Super Duper Hyper Ultra Rare]<br>TX: 0.001% [Triple Ultra Super Duper Hyper Ultra Rare]<br>Wait, that's a thing?: 99.997% [common asf]</small>",
+        "A digital copy of an authentic U.S. state<br><br><small>Drop Rates:<br>CA: 0.001% [Triple Ultra Super Duper Hyper Legend Rare]<br>NY:0.001% [Triple Ultra Super Duper Hyper Legend Rare]<br>TX: 0.001% [Triple Ultra Super Duper Hyper Legend Rare]<br>Wait, that's a thing?: 99.997% [common asf]</small>",
         1400000
     ),
     new Products( //17
@@ -236,7 +236,7 @@ const inventory = [
         7200000
     ),
     new Products( //42
-        "Someone else's API key (NOT myki)",
+        "<small>Someone else's API key (NOT myki)</small>",
         "TIME TO BURN 200 BILLION TOKENS",
         10000
     ),

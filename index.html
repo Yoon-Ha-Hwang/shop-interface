@@ -649,6 +649,51 @@
   <script src="script.js"></script>
   <script>renderProducts();</script>
 
+  <!-- This part inspired by Column Battler 2 (which was AI assisted) -->
+      function open(x) {
+        //Inventory ArrayList has Products variables with name, description, price attributes (0-indexed)
+        String productname = productnamelist.get(x);
+        String productdescription = productdescriptionlist.get(x);
+        Integer productprice = productpricelist.get(x);
+      }
+      const namedisplay = document.querySelector("#namedisplay");
+      description.innerHTML = namedisplay;
+      const descriptiondisplay = document.querySelector("#descriptiondisplay");
+      description += descriptiondisplay;
+      const pricedisplay = document.querySelector(#pricedisplay);
+      let productprice = <img src = customcurrencyicon alt="$" width="12px" height="19.2px"> + productprice;
+
+    <div class="backdrop" id="popup" hidden>
+      <div class="dialogue">
+        <!-- Close button -->
+        <button class="close" id="close" onclick="close()">X</button>
+        <p class="font" id="productname"></p>
+        <img src = productimage.get(x) alt = productname.get(x) width="320px" height="200px">
+        <p class="font" id="productdescription"></p>
+        <p class="font" id="productprice"></p>
+        <div class="paymentbuttons">
+          <button class="buttondesign" id="back" onclick="buyProduct(x)">Add product to cart</button>
+          <button class="buttondesign" id="next" onclick="removeProduct(x)">Remove product from cart</button>
+        </div>
+      </div>
+    </div>
+
+  <script>
+    const popup = document.querySelector("#popup");
+    popup.hidden = true;
+    document.querySelector("#close").onclick = () => popup.hidden = true;
+
+    function show(x) {
+      popup.hidden = false;
+      open(x);
+    }
+
+    function close() {
+      popup.hidden = true;
+    }
+  </script>
+  <!-- End of inspired code -->
+
   <footer>
     <br><br>
     <img src = "Company Logo.png" alt="Can Tho Enterprises Pte. Ltd." width="150px" height="90px"> 

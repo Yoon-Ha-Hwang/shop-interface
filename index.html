@@ -659,37 +659,39 @@
     <!-- Close button -->
     <button class="close" id="close" onclick="closePopup()">X</button>
     <p class="font" id="namedisplay"></p>
-    <img id="imagedisplay" src="" alt="" width="320" height="200">
+    <img id="imagedisplay" src="" alt="" width="320px" height="200px">
     <p class="font" id="descriptiondisplay"></p>
     <p class="font" id="pricedisplay"></p>
     <div class="paymentbuttons">
-      <button class="buttondesign" id="back">Add product to cart</button>
-      <button class="buttondesign" id="next">Remove product from cart</button>
+      <button class="buttondesign" id="add">Add product to cart</button>
+      <button class="buttondesign" id="remove">Remove product from cart</button>
     </div>
   </div>
 </div>
 
 <script>
   const popup = document.querySelector("#popup");
+  popup.hidden = true;
 
   function openPopup(x) {
-    const productname = productnamelist[x];
-    const productdescription = productdescriptionlist[x];
-    const productprice = productpricelist[x];
+    const productname = inventory[x].getName();
+    const productdescription = inventory[x].getInfo();
+    const productprice = inventory[x].getPrice();
 
     document.querySelector("#namedisplay").textContent = productname;
     document.querySelector("#descriptiondisplay").textContent = productdescription;
     
     const imgElement = document.querySelector("#imagedisplay");
-    imgElement.src = productimage[x];
+    imgElement.src = inventory[x].getImage();
+    /* NOTE TO SELF: EXPAND PRODUCT VARIABLE TO INCLUDE PRODUCT IMAGE */
     imgElement.alt = productname;
 
     document.querySelector("#pricedisplay").innerHTML = 
-      `<img src="${customcurrencyicon}" alt="$" width="12" height="19.2"> ${productprice}`;
+      `<img src="Custom Currency Icon.png" alt="$" width="12px" height="19.2px"> ${productprice}`;
 
-    // Update button click handlers with the current index x
-    document.querySelector("#back").onclick = () => buyProduct(x);
-    document.querySelector("#next").onclick = () => removeProduct(x);
+    /* I was about to put them into the <button> tag but I realised that it wouldn't work since x isn't local */
+    document.querySelector("#add").onclick = () => buyProduct(x);
+    document.querySelector("#remove").onclick = () => removeProduct(x);
   }
 
   function show(x) {

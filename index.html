@@ -649,50 +649,59 @@
   <script src="script.js"></script>
   <script>renderProducts();</script>
 
-  <!-- This part inspired by Column Battler 2 (which was AI assisted) -->
-      function open(x) {
-        //Inventory ArrayList has Products variables with name, description, price attributes (0-indexed)
-        String productname = productnamelist.get(x);
-        String productdescription = productdescriptionlist.get(x);
-        Integer productprice = productpricelist.get(x);
-      }
-      const namedisplay = document.querySelector("#namedisplay");
-      description.innerHTML = namedisplay;
-      const descriptiondisplay = document.querySelector("#descriptiondisplay");
-      description += descriptiondisplay;
-      const pricedisplay = document.querySelector(#pricedisplay);
-      let productprice = <img src = customcurrencyicon alt="$" width="12px" height="19.2px"> + productprice;
-
-    <div class="backdrop" id="popup" hidden>
-      <div class="dialogue">
-        <!-- Close button -->
-        <button class="close" id="close" onclick="close()">X</button>
-        <p class="font" id="productname"></p>
-        <img src = productimage.get(x) alt = productname.get(x) width="320px" height="200px">
-        <p class="font" id="productdescription"></p>
-        <p class="font" id="productprice"></p>
-        <div class="paymentbuttons">
-          <button class="buttondesign" id="back" onclick="buyProduct(x)">Add product to cart</button>
-          <button class="buttondesign" id="next" onclick="removeProduct(x)">Remove product from cart</button>
-        </div>
-      </div>
+  <!-- 
+    I initially pseudocoded this (https://github.com/Yoon-Ha-Hwang/shop-interface/commit/6102c3e38b61d4c5534eb716b3a4d4e09f0d9352)
+    but even I got confused over what I wrote
+    so eventually I just asked the AI for help
+  -->
+  <div class="backdrop" id="popup" hidden>
+  <div class="dialogue">
+    <!-- Close button -->
+    <button class="close" id="close" onclick="closePopup()">X</button>
+    <p class="font" id="namedisplay"></p>
+    <img id="imagedisplay" src="" alt="" width="320" height="200">
+    <p class="font" id="descriptiondisplay"></p>
+    <p class="font" id="pricedisplay"></p>
+    <div class="paymentbuttons">
+      <button class="buttondesign" id="back">Add product to cart</button>
+      <button class="buttondesign" id="next">Remove product from cart</button>
     </div>
+  </div>
+</div>
 
-  <script>
-    const popup = document.querySelector("#popup");
+<script>
+  const popup = document.querySelector("#popup");
+
+  function openPopup(x) {
+    const productname = productnamelist[x];
+    const productdescription = productdescriptionlist[x];
+    const productprice = productpricelist[x];
+
+    document.querySelector("#namedisplay").textContent = productname;
+    document.querySelector("#descriptiondisplay").textContent = productdescription;
+    
+    const imgElement = document.querySelector("#imagedisplay");
+    imgElement.src = productimage[x];
+    imgElement.alt = productname;
+
+    document.querySelector("#pricedisplay").innerHTML = 
+      `<img src="${customcurrencyicon}" alt="$" width="12" height="19.2"> ${productprice}`;
+
+    // Update button click handlers with the current index x
+    document.querySelector("#back").onclick = () => buyProduct(x);
+    document.querySelector("#next").onclick = () => removeProduct(x);
+  }
+
+  function show(x) {
+    popup.hidden = false;
+    openPopup(x);
+  }
+
+  function closePopup() {
     popup.hidden = true;
-    document.querySelector("#close").onclick = () => popup.hidden = true;
-
-    function show(x) {
-      popup.hidden = false;
-      open(x);
-    }
-
-    function close() {
-      popup.hidden = true;
-    }
-  </script>
-  <!-- End of inspired code -->
+  }
+</script>
+  <!-- End of AI enhanced code -->
 
   <footer>
     <br><br>

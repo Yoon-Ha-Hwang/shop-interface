@@ -180,3 +180,60 @@ Sorry for bad naming conventions, I hope you understand.
     min-height: 640px;
     overflow: scroll;
 }
+
+.backdrop {
+    justify-content: center;
+    background-color: #FFFFFFAA;
+    /**/
+    position: fixed;
+    display: flex;
+    align-items: center;
+}
+
+.display {
+    position: relative;
+    /**/
+    max-width: 50vw;
+    min-width: 50vw;
+    max-height: 80vh;
+    min-height: 80vh;
+    padding: 20px;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border-radius: 16px; /* This will make it circular */
+    max-width: 16px;
+    min-width: 16px;
+    max-height: 16px;
+    min-height: 16px;
+    background-color: #AA1616;
+}
+
+/* Cool purple gradient, saved for later: radial-gradient(#FF44FF 0%, #9000FF 100%); */
+
+.increasebutton {
+    background: radial-gradient(#00CC50 0%, #00FF60 100%);
+    max-width: 16px;
+    min-width: 16px;
+    max-height: 16px;
+    min-height: 16px;
+}
+
+.decreasebutton {
+    background: radial-gradient(#CC0050 0%, #CC0060 100%);
+    max-width: 16px;
+    min-width: 16px;
+    max-height: 16px;
+    min-height: 16px;
+}
+
+#imagedisplay {
+    border-radius: 5px;
+    border-color:
+}

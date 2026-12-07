@@ -653,9 +653,10 @@
     I initially pseudocoded this (https://github.com/Yoon-Ha-Hwang/shop-interface/commit/6102c3e38b61d4c5534eb716b3a4d4e09f0d9352)
     but even I got confused over what I wrote
     so eventually I just asked the AI for help
+    (They still aren't entirely AI, I still made changes and checked)
   -->
   <div class="backdrop" id="popup" hidden>
-  <div class="dialogue">
+  <div class="display">
     <!-- Close button -->
     <button class="close" id="close" onclick="closePopup()">X</button>
     <p class="font" id="namedisplay"></p>
@@ -663,8 +664,8 @@
     <p class="font" id="descriptiondisplay"></p>
     <p class="font" id="pricedisplay"></p>
     <div class="paymentbuttons">
-      <button class="buttondesign" id="add">Add product to cart</button>
-      <button class="buttondesign" id="remove">Remove product from cart</button>
+      <button class="productcounter" id="increasebutton">+</button>
+      <button class="productcounter" id="decreasebutton">-</button>
     </div>
   </div>
 </div>
@@ -685,12 +686,11 @@
     imgElement.src = inventory[x].getImage();
     imgElement.alt = productname;
 
-    document.querySelector("#pricedisplay").innerHTML = 
-      `<img src="Custom Currency Icon.png" alt="$" width="12px" height="19.2px"> ${productprice}`;
+    document.querySelector("#pricedisplay").innerHTML = `<img src="Custom Currency Icon.png" alt="$" width="12px" height="19.2px"> ${productprice}`;
 
     /* I was about to put them into the <button> tag but I realised that it wouldn't work since x isn't local */
-    document.querySelector("#add").onclick = () => buyProduct(x);
-    document.querySelector("#remove").onclick = () => removeProduct(x);
+    document.querySelector("#increasebutton").onclick = () => buyProduct(x);
+    document.querySelector("#decreasebutton").onclick = () => removeProduct(x);
   }
 
   function show(x) {

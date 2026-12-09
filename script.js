@@ -38,7 +38,7 @@ class Products {
     }
 
     getImage() {
-        return this.Image;
+        return this.image;
     }
 }
 
@@ -347,7 +347,6 @@ restoreCart();
 function renderProducts() {
     for(let i = 0; i < inventory.length; i++) { //Label naming format is name#, info#, price# (e.g. name1, info2, price3)
         document.getElementById("name" + i).innerHTML = inventory[i].getName();
-        document.getElementById("info" + i).innerHTML = inventory[i].getInfo();
         let priceDisplay = '<img src = "Custom Currency Icon.png" alt = "$" width="12px" height="19.2px"></img>' + inventory[i].getPrice();
         document.getElementById("price" + i).innerHTML = priceDisplay;
     }

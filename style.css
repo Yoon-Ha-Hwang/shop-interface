@@ -164,6 +164,12 @@ Sorry for bad naming conventions, I hope you understand.
     position: fixed;
     display: flex;
     align-items: center;
+    inset: 0;
+    z-index: 1000;
+}
+
+.backdrop[hidden] {
+    display: none;
 }
 
 .display {

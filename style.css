@@ -174,48 +174,84 @@ Sorry for bad naming conventions, I hope you understand.
 
 .display {
     position: relative;
+    text-align: left;
     /* End of AI enhanced code block */
-    max-width: 50vw;
-    min-width: 50vw;
-    max-height: 80vh;
-    min-height: 80vh;
+    max-width: 1000px;
+    min-width: 1000px;
+    max-height: 500px;
+    min-height: 500px;
     padding: 20px;
     background-color: #FFFFFF;
     border-radius: 10px;
-    text-align: center;
+    overflow: scroll;
 }
 
 .close {
     position: absolute;
     top: 8px;
     right: 8px;
-    border-radius: 16px; /* This will make it circular */
-    max-width: 16px;
-    min-width: 16px;
-    max-height: 16px;
-    min-height: 16px;
-    background-color: #AA1616;
+    border-radius: 30px; /* This will make it circular */
+    max-width: 30px;
+    min-width: 30px;
+    max-height: 30px;
+    min-height: 30px;
+    text-align: center;
+    font-size: small;
+    background-color: #CC1818;
 }
 
 /* Cool purple gradient, saved for later: radial-gradient(#FF44FF 0%, #9000FF 100%); */
 
-.increasebutton {
-    background: radial-gradient(#00CC50 0%, #00FF60 100%);
-    max-width: 16px;
-    min-width: 16px;
-    max-height: 16px;
-    min-height: 16px;
+.productcounter {
+    max-width: 20px;
+    min-width: 20px;
+    max-height: 20px;
+    min-height: 20px;
+    border-radius: 20px;
+    text-align: center;
+    font-size: small;
 }
 
-.decreasebutton {
+#increasebutton {
+    background: radial-gradient(#00CC50 0%, #00FF60 100%);
+}
+
+#decreasebutton {
     background: radial-gradient(#CC0050 0%, #CC0060 100%);
-    max-width: 16px;
-    min-width: 16px;
-    max-height: 16px;
-    min-height: 16px;
 }
 
 #imagedisplay {
     border-radius: 5px;
-    border-color: #CCCCCC;
+    border-color: #B0B0B0;
+}
+
+#descriptiondisplay {
+    overflow: scroll;
+    max-height: 160px;
+    min-height: 160px; /* Around 10 lines */
+    text-align: left;
+    font-size: 16px;
+}
+
+.splitview {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+}
+/* 
+Yes this was copied from paymentbuttons 
+I started to use descriptive names now
+*/
+
+.container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 10px;
+}
+
+#pricedisplay {
+    font-size: 40px;
+    font-weight: 400;
+    text-align: right;
 }

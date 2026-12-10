@@ -518,13 +518,20 @@
   <div class="display">
     <!-- Close button -->
     <button class="close" id="close" onclick="closePopup()">X</button>
-    <p class="font" id="namedisplay"></p>
-    <img id="imagedisplay" src="" alt="" width="320px" height="200px">
-    <p class="font" id="descriptiondisplay"></p>
-    <p class="font" id="pricedisplay"></p>
-    <div class="paymentbuttons">
-      <button class="productcounter" id="increasebutton">+</button>
-      <button class="productcounter" id="decreasebutton">-</button>
+    <h2 class="font" id="namedisplay"></h2>
+    <br> <!-- This is just to make space between everything (a.k.a. aesthetic choice) -->
+    <div class="splitview">
+      <div class="container">
+        <img id="imagedisplay" src="" alt="" width="416px" height="260px"> <!-- 30% bigger -->
+        <div class="paymentbuttons">
+          <button class="productcounter" id="increasebutton">+</button>
+          <button class="productcounter" id="decreasebutton">-</button>
+        </div>
+      </div>
+      <div class="container">
+        <p class="font" id="descriptiondisplay"></p>
+        <p class="font" id="pricedisplay"></p>
+      </div>
     </div>
   </div>
 </div>
@@ -545,7 +552,7 @@
     imgElement.src = inventory[x].getImage();
     imgElement.alt = productname;
 
-    document.querySelector("#pricedisplay").innerHTML = `<img src="Custom Currency Icon.png" alt="$" width="12px" height="19.2px"> ${productprice}`;
+    document.querySelector("#pricedisplay").innerHTML = `<img src="Custom Currency Icon.png" alt="$" width="15px" height="25px"> ${productprice}`;
 
     /* I was about to put them into the <button> tag but I realised that it wouldn't work since x isn't local */
     document.querySelector("#increasebutton").onclick = () => buyProduct(x);

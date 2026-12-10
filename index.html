@@ -65,9 +65,7 @@
       <p class="productprice" id="price43"></p>
       <button class="buttondesign" onclick="show(43)">Buy Item</button>
     </div>
-  </div>
 
-  <div class="deck">
     <div class="productcard">
       <img src = "Social contract.png" alt = "Social Contract" width="320px" height="200px">
       <p class="productname" id="name25"></p>
@@ -88,7 +86,9 @@
       <p class="productprice" id="price41"></p>
       <button class="buttondesign" onclick="show(41)">Buy Item</button>
     </div>
+  </div>
 
+  <div class="deck">
     <div class="productcard">
       <img src = "API.png" alt = "Someone else's API key" width="320px" height="200px">
       <p class="productname" id="name42"></p>
@@ -96,7 +96,7 @@
       <button class="buttondesign" onclick="show(42)">Buy Item</button>
     </div>
   </div>
-
+    
   <h2 class="heads" id="foodies">Foodies</h2>
   <div class="deck">
     <div class="productcard">
@@ -413,7 +413,6 @@
     <div class="productcard">
       <img src = "No Image.png" alt = "Partner (Business Relations)" width="320px" height="200px">
       <p class="productname" id="name28"></p>
-      <p class="productinfobutbigger" id="info28"></p>
       <p class="productprice" id="price28"></p>
       <button class="buttondesign" onclick="show(28)">Buy Item</button>
     </div>
@@ -514,6 +513,7 @@
     so eventually I just asked the AI for help
     (They still aren't entirely AI, I still made changes and checked)
   -->
+
   <div class="backdrop" id="popup" hidden>
   <div class="display">
     <!-- Close button -->
@@ -538,8 +538,8 @@
     const productdescription = inventory[x].getInfo();
     const productprice = inventory[x].getPrice();
 
-    document.querySelector("#namedisplay").textContent = productname;
-    document.querySelector("#descriptiondisplay").textContent = productdescription;
+    document.querySelector("#namedisplay").innerHTML = productname;
+    document.querySelector("#descriptiondisplay").innerHTML = productdescription;
     
     const imgElement = document.querySelector("#imagedisplay");
     imgElement.src = inventory[x].getImage();

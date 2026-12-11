@@ -520,6 +520,7 @@
         <p class="font" id="pricedisplay"></p>
         <div class="changebuttons">
           <button class="productcounter" id="increasebutton">+</button>
+          <h3 class="font" id="counter"></h3>
           <button class="productcounter" id="decreasebutton">-</button>
         </div>
       </div>
@@ -548,6 +549,8 @@
     /* I was about to put them into the <button> tag but I realised that it wouldn't work since x isn't local */
     document.querySelector("#increasebutton").onclick = () => buyProduct(x);
     document.querySelector("#decreasebutton").onclick = () => removeProduct(x);
+
+    updateQuantity(x);
   }
 
   function show(x) {
@@ -558,8 +561,18 @@
   function closePopup() {
     popup.hidden = true;
   }
+
+  /* End of AI-enhanced code block */
+
+  /* This part inspired by stripe2.html */
+  const counter = document.getElementById("counter");
+
+  function updateQuantity(x) {
+    counter.innerHTML = inventory[x].getCount();
+  }
+  /* End of inspired code block */
 </script>
-  <!-- End of AI enhanced code -->
+  
 
   <footer>
     <br><br>

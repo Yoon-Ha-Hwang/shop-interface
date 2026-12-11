@@ -333,23 +333,15 @@
     <div class="productcard">
       <img src = "Microslop.png" alt = "Microslop" width="320px" height="200px">
       <p class="productname" id="name14"></p>
-      <p class="productinfobutbigger" id="info14"></p>
       <p class="productprice" id="price14"></p>
-      <div class="paymentbuttons">
-        <button class="buttondesign" onclick="buyProduct(14)">Add product to cart</button>
-        <button class="buttondesign" onclick="removeProduct(14)">Remove product</button>
-      </div>
+      <button class="buttondesign" onclick="show(14)">Buy Item</button>
     </div>
 
     <div class="productcard">
       <img src = "Megaslop.png" alt = "Megaslop" width="320px" height="200px">
       <p class="productname" id="name15"></p>
-      <p class="productinfobutbigger" id="info15"></p>
       <p class="productprice" id="price15"></p>
-      <div class="paymentbuttons">
-        <button class="buttondesign" onclick="buyProduct(15)">Add product to cart</button>
-        <button class="buttondesign" onclick="removeProduct(15)">Remove product</button>
-      </div>
+      <button class="buttondesign" onclick="show(15)">Buy Item</button>
     </div>
 
     <div class="productcard">
@@ -402,7 +394,6 @@
     <div class="productcard">
       <img src = "Hoover flag.png" alt = "Hoover Flag" width="320px" height="200px">
       <p class="productname" id="name23"></p>
-      <p class="productinfobutbigger" id="info23"></p>
       <p class="productprice" id="price23"></p>
       <button class="buttondesign" onclick="show(23)">Buy Item</button>
     </div>
@@ -523,14 +514,14 @@
     <div class="splitview">
       <div class="container">
         <img id="imagedisplay" src="" alt="" width="416px" height="260px"> <!-- 30% bigger -->
-        <div class="paymentbuttons">
-          <button class="productcounter" id="increasebutton">+</button>
-          <button class="productcounter" id="decreasebutton">-</button>
-        </div>
       </div>
       <div class="container">
         <p class="font" id="descriptiondisplay"></p>
         <p class="font" id="pricedisplay"></p>
+        <div class="changebuttons">
+          <button class="productcounter" id="increasebutton">+</button>
+          <button class="productcounter" id="decreasebutton">-</button>
+        </div>
       </div>
     </div>
   </div>

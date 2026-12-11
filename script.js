@@ -1,426 +1,582 @@
-class Products {
-    constructor(name, info, price, image) {
-        this.name = name;
-        this.info = info;
-        this.price = price;
-        this.count = 0;
-        this.image = image;
-    }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
 
-    buy() {
-        this.count++;
-        console.log("Added " + this.name + " to cart!");
-    }
+<body>
+  <h1 class="font" id="welcome1">Welcome to our store!</h1>
+  <h2 class="font" id="welcome2">Browse our product catalogue below.</h2>
 
-    remove() {
-        if(this.count != 0) {
-            console.log("Removed " + this.name + " from the cart.");
-            this.count = 0;
-        } else {
-            console.log("You don't have any " + this.name + " in your cart.");
-        }
-    }
+  <div class="font" id="header">
+    <small>Skip to section:</small>
+    <a href="#CC">Coders Central</a>
+    <a href="#foodies">Foodies</a>
+    <a href="#MM">Money Museum</a>
+    <a href="#counterspell">Counterspell</a>
+    <a href="#flag">Flagworld</a>
+    <a href="#partner">Partnerships</a>
+    <a href="#wally">Wally</a>
+    <a href="#miscellaneous">Miscellaneous</a>
+  </div>
 
-    getPrice() {
-        return this.price;
-    }
+  <!-- When you add a new product don't forget to update script.js -->
+  <!-- Also make sure you got the numbers correct -->
+  <!-- Start a new deck every four product cards to create a line break -->
 
-    getInfo() {
-        return this.info;
-    }
+  <h2 class="heads" id="CC">Coders Central</h2>
+  <div class="deck"> <!-- Multiple cards are in a "deck" -->
+    <div class="productcard">
+      <img src = "OS.png" alt = "Vibe Coding OS (1 year licence)" width="320px" height="200px">
+      <p class="productname" id="name0"></p>
+      <p class="productprice" id="price0"></p>
+      <button class="buttondesign" onclick="show(0)">Buy Item</button>
+    </div>
 
-    getName() {
-        return this.name;
-    }
+    <div class="productcard">
+      <img src = "Big Red Button.png" alt = "Big Red Button" width="320px" height="200px">
+      <p class="productname" id="name1"></p>
+      <p class="productprice" id="price1"></p>
+      <button class="buttondesign" onclick="show(1)">Buy Item</button>
+    </div>
 
-    getCount() {
-        return this.count;
-    }
+    <div class="productcard">
+      <img src = "No Image.png" alt = "English-Claudish Translator OS (1 year licence)" width="320px" height="200px">
+      <p class="productname" id="name10"></p>
+      <p class="productprice" id="price10"></p>
+      <button class="buttondesign" onclick="show(10)">Buy Item</button>
+    </div>
 
-    getImage() {
-        return this.image;
-    }
-}
+    <div class="productcard">
+      <img src = "Computer Monitor.png" alt = "Computer Monitor" width="320px" height="200px">
+      <p class="productname" id="name20"></p>
+      <p class="productprice" id="price20"></p>
+      <button class="buttondesign" onclick="show(20)">Buy Item</button>
+    </div>
+  </div>
 
-//Reminder, this is name-info-price
-const inventory = [ 
-    new Products( //0
-        "Vibe Coding OS (1 year licence)",
-        "This OS will generate code beyond human comprehension.<br><br>Included with purchase (99 years licences):<ul><li>Job Hunt OS</li><li>Burning Tokens like Papiermarks OS</li><li>Windows 11 :( no money to buy MacOS</li><li>Computer Assisted Foreclosure OS</li><li>Electric stove computer expansion CAD set</li></ul>", 
-        300000,
-        "OS.png"
-    ),
-    new Products( //1
-        "Big Red Button", 
-        "This button will instantly make all Claude users wait 5 hours to use Claude AI again, no matter the subscription level.<br><br>100% functionality guaranteed!<br>How do I know? Because a customer is using an autoclicker on the button right now.", 
-        5000,
-        "Big Red Button.png"
-    ),
-    new Products( //2
-        "Radon Medicine Bottle", 
-        "Volume: 28.3mL (1 ounce)<br>Potency: 1 sievert<br>Energy: a lot of kilojoules<br>Proteins: 0mg<br>Carbohydrates: 0mg<br>Fat: 0mg<br>Functionality: I don't know, you tell me.", 
-        40,
-        "Radon.png"
-    ),
-    new Products( //3
-        "Hot Cross Bun", 
-        "Good luck trying to eat it...", 
-        3,
-        "Hot Cross Bun.png"
-    ),
-    new Products( //4
-        "Hamburger", 
-        "Ham not included.",
-        17,
-        "Hamburger.png"
-    ),
-    new Products( //5
-        "An Hour of Time",
-        "STACKABLE work hours for sale ($65 per hour)<br><br>Sure, money can't buy time...<br>... but it <strong>DOES</strong> buy someone else's.<br><br>It's so OP that nature forced us to limit sales to 24 hours per day.",
-        65,
-        "No Image.png"
-    ),
-    new Products( //6
-        "CS Research Grant (10 USD)",
-        "Although why would you spend money to buy a grant, when you can just pay yourself?", 
-        12,
-        "Grant.png"
-    ),
-    new Products( //7
-        "Random Altcoin",
-        "Trust me bro, forget about the tech people who say it's not even worth $10<sup>-5</sup>, they are just losers. I promise you, they gonna cry when this coin is worth $10<sup>5</sup>!1!1!1<sup>*</sup><br><br><small>* Previous successes do not guarantee future successes. Claims presented have not yet been verified by the FTC.</small>",
-        1,
-        "Altcoin.png"
-    ),
-    new Products( //8
-        "Certificate of Entitlement", 
-        "You need it to complete the 5Cs<br><br>(ERP and Touch n' Go not included)", 
-        120000,
-        "COE.png"
-    ),
-    new Products( //9
-        "1000 Kudos", 
-        "You can trade it for 1000 upvotes/likes/thumbs ups/5 stars/etc. on any social media platform.<br><br>Examples (not exhaustive): Google Maps, Reddit, Instagram, Facebook, Twitter, YouTube, LinkedIn, WeChat, Douyin, Xiaohongshu, etc.<br><br><small>We cannot be held liable if they get revoked or your account is suspended.</small>", 
-        40,
-        "Kudos.png"
-    ),
-    new Products( //10
-        "English-Claudish Translator OS", 
-        "Limited time deal! Buy 1 Get 3: <ul><li>English-English Translator OS [FREE]</li><li>Claudish-Claudish Translator OS [FREE]</li><li>English-Claudish Translator OS is AI-powered, so it's still rate-limited.</li></ul>", 
-        70,
-        "No Image.png"
-    ),
-    new Products( //11
-        "Random Altcoin (Short Option)",
-        "Great choice, you gonna make trillions more than the normal version<sup>*</sup>. Forget about what the disclaimer says, they are just hallucinating.<br><br><small>* Previous successes do not guarantee future successes. Claims presented have not yet been verified by the FTC. This investment product involves high risks and the potential to lose more than what was invested.</small>",
-        1,
-        "Altcoin.png"
-    ),
-    new Products( //12
-        "Vacation (1 day, stackable)",
-        "The good side is that it's on discount.<br>The down side is that you don't know where it is.<br>But hey, life is a game of luck, no?",
-        500,
-        "No Image.png"
-    ),
-    new Products( //13
-        "Joke",
-        "It takes longer to generate than to ship, honestly...<br><br>Non-tranferrable. Any reproduction of the joke is strictly prohibited.",
-        9,
-        "Joke.png"
-    ),
-    new Products( //14
-        "Microslop",
-        "This software will change the ACTIVATE WIDOWS watermark to 100% vw and 100% vh. Use it against your arch-enemies (100% anonymous).<br><br> To remove they must prove that they are a widow by uploading her husband's death certificate. To help them out we will also send them this guide: <ol><li>Go to tkinter (that one app where singles swipe dating profiles) and buy a husband</li><li>Read <i>\"A Good Girl's Guide to Murder\"</i></li><li>Get death certificate from gov website</li></ol>It will also ship unskippable <s>Apple Advocacy Ads</s> software updates every 5 minutes until you call off the attack, although why would you? You already crossed the Ruby-con.",
-        42,
-        "Microslop.png"
-    ),
-    new Products( //15
-        "Megaslop",
-        "Microslop too weak for you?<br>Introducing Megaslop a.k.a. Microslop 2.0.<br><br>Features:<ol><li>If the user opens the Microslop clone of Google Sheets, they will be sentenced to Blue Screen of Death and Death By a Thousand Cuts (I mean in real life, not the song because then it's not a retribution)</li><li>Their computer can only use Comic Sans, mojibake, and Command Line Interface</li><li>Everything in the Microslop clone of iCloud account will be replaced by a single OG <i>Oregon Trail</i> game file, even though it's only runnable on an Apple II</li></ol>",
-        666,
-        "Megaslop.png"
-    ),
-    new Products( //16
-        "Real e-state",
-        "A digital copy of an authentic U.S. state<br><br><small>Drop Rates:<br>CA: 0.001% [Triple Ultra Super Duper Hyper Legend Rare]<br>NY:0.001% [Triple Ultra Super Duper Hyper Legend Rare]<br>TX: 0.001% [Triple Ultra Super Duper Hyper Legend Rare]<br>Wait, that's a thing?: 99.997% [common asf]</small>",
-        1400000,
-        "Real e-state.png"
-    ),
-    new Products( //17
-        "100plus (24 cans)",
-        "Likely eligible for 10c refund scheme",
-        19,
-        "100plus.png"
-    ),
-    new Products( //18
-        "Oldpaper",
-        "It's anything BUT new",
-        22,
-        "oldpaper.png"
-    ),
-    new Products( //19
-        "Google Subtracts",
-        "NO MORE ADDS LESS GO",
-        22,
-        "Google Subtracts.png"
-    ),
-    new Products( //20
-        "Computer Monitor",
-        "By purchasing this item you agree to international cross-border data transfer and storage. You also waive the seller from regulations like PDPA and GDPR. If you disagree then why were you thinking of buying it in the first place?",
-        10,
-        "Computer Monitor.png"
-    ),
-    new Products( //21
-        "Red Flag",
-        "Bro, it's literally a red flag. I warned you so DON'T BLAME ME",
-        1,
-        "Red flag.png"
-    ),
-    new Products( //22
-        "White Flag",
-        "A perfect gift for your Parisian friends in 1940",
-        1,
-        "White flag.png"
-    ),
-    new Products( //23
-        "Hoover Flag",
-        "A perfect gift for your American friends in 1930",
-        1,
-        "Hoover flag.png"
-    ),
-    new Products( //24
-        "Time Machine to 1989 CE",
-        "Good luck surviving Millennium Age, no internet for you (Wi-Fi password will not save you)<br><br>Also, enjoy the 50cm cube computers and 100kg radioactive TVs",
-        1989,
-        "Time Machine.png"
-    ),
-    new Products( //25
-        "Social Contract",
-        "I mean, sure, if you want a printed copy of it...",
-        300,
-        "Social contract.png"
-    ),
-    new Products( //26
-        "Digital Citizenship",
-        "Obtain citizenship in the digital world to access the Internet<br><br><small>Limit 1 per person. Meatpuppets and Sockpuppets will result in your digital citizenship being revoked.</small>",
-        0,
-        "Digital Citizenship.png"
-    ),
-    new Products( //27
-        "Blessing",
-        "Please use it wisely, I sacrificed 1000 Karma points for it",
-        88888888,
-        "Blessing.png"
-    ),
-    new Products( //28
-        "Partner (Business Relations)",
-        "OK. So here's the plan. If our partnership generates $10, you get $4 and I get $4. The other $2 is lost to \"taxes\" EVEN THOUGH TAX COLLECTORS DIDN'T DO ANYTHING IN THIS PARTNERSHIP",
-        99,
-        "No Image.png"
-    ),
-    new Products( //29
-        "Partner (Foreign Relations)",
-        "Prerequisite Required!<br><br>Position 1 in the [Executive Power Ranking] leaderboard in your country",
-        10000000,
-        "No Image.png"
-    ),
-    new Products( //30
-        "Partner (Intimate Relations)",
-        "I swear, someone is hoarding a lot of them in the open market to create artificial scarcity",
-        521,
-        "No Image.png"
-    ),
-    new Products( //31
-        "Sonion Rings",
-        "Included in product: <ul><li>Onion Rings</li><li>Face paint (yellow and blue)</li><li>Paint brush</li><li>Artificial teardrops</li><li>Makeup artist (YouTube grade, 10 min)</li></ul>",
-        140,
-        "No Image.png"
-    ),
-    new Products( //32
-        "Brotato Chips",
-        "It's just normal chips, what else do you want",
-        3,
-        "No Image.png"
-    ),
-    new Products( //33
-        "Berlin Wall",
-        "Just a thought, it feels like celebrating a failure. A wall is supposed to stand up, not get crumbled into pieces",
-        1600,
-        "No Image.png"
-    ),
-    new Products( //34
-        "Great Wall",
-        "It defends against the northern invaders",
-        30000,
-        "No Image.png"
-    ),
-    new Products( //35
-        "Great Green Wall",
-        "It defends against de-forestation and desertification",
-        2000000000,
-        "No Image.png"
-    ),
-    new Products( //36
-        "Great Fire Wall",
-        "It defends against dangerous things from the west",
-        1,
-        "No Image.png"
-    ),
-    new Products( //37
-        "Wall Mart",
-        "Our biggest customers include people in the government",
-        100,
-        "No Image.png"
-    ),
-    new Products( //38
-        "Ultraslop",
-        "You need something more potent than Megaslop? Well...<br><br>The moment the user types \"exe\", it will autocomplete the /execute command, meaning we will dispatch hitmen to /execute them. We will use the computer's cookies to collect information about the user and IP address to track their location.<br><br>We can't really offer anything better because what else can we give you?",
-        25000,
-        "No Image.png"
-    ),
-    new Products( //39
-        "Lock In Coffee",
-        "Got to grind until you admit \"Midnights become my afternoons\", University, and then National University Hospital",
-        10,
-        "Lockin.png"
-    ),
-    new Products( //40
-        "Me 学",
-        "Erm, does soft ice cream synergise with study sessions?",
-        1,
-        "Mexue.png"
-    ),
-    new Products( //41
-        "Gemini's Sibling",
-        "I mean, Gemini means twin so there's probably another Gemini",
-        7200000,
-        "Doppelganger.png"
-    ),
-    new Products( //42
-        "<small>Someone else's API key (NOT myki)</small>",
-        "TIME TO BURN 200 BILLION TOKENS",
-        10000,
-        "API.png"
-    ),
-    new Products( //43
-        "ABCs",
-        "You need at least C to do cybersecurity",
-        3500,
-        "ABCs.png"
-    ),
-];
+  <div class="deck">
+    <div class="productcard">
+      <img src = "ABCs.png" alt = "ABCs" width="320px" height="200px">
+      <p class="productname" id="name43"></p>
+      <p class="productprice" id="price43"></p>
+      <button class="buttondesign" onclick="show(43)">Buy Item</button>
+    </div>
 
-//Start of AI-enhanced code segment
-const savedData = JSON.parse(localStorage.getItem("rawCart"));
+    <div class="productcard">
+      <img src = "Social contract.png" alt = "Social Contract" width="320px" height="200px">
+      <p class="productname" id="name25"></p>
+      <p class="productprice" id="price25"></p>
+      <button class="buttondesign" onclick="show(25)">Buy Item</button>
+    </div>
 
-function checkout() {
-    saveCart();
-    window.location.href = 'payment.html';
-}
+    <div class="productcard">
+      <img src = "Digital Citizenship.png" alt = "Digital Citizenship" width="320px" height="200px">
+      <p class="productname" id="name26"></p>
+      <p class="productprice" id="price26"></p>
+      <button class="buttondesign" onclick="show(26)">Buy Item</button>
+    </div>
 
-function restoreCart() {
-    if (savedData !== null && Array.isArray(savedData)) {
-        for (let i = 0; i < inventory.length; i++) {
-            if (savedData[i]) {
-                inventory[i].count = savedData[i].count;
-            }
-        }
-    }
-}
+    <div class="productcard">
+      <img src = "Doppelganger.png" alt = "Gemini's Sibling" width="320px" height="200px">
+      <p class="productname" id="name41"></p>
+      <p class="productprice" id="price41"></p>
+      <button class="buttondesign" onclick="show(41)">Buy Item</button>
+    </div>
+  </div>
 
-function saveCart() {
-    const rawCart = [];
+  <div class="deck">
+    <div class="productcard">
+      <img src = "API.png" alt = "Someone else's API key" width="320px" height="200px">
+      <p class="productname" id="name42"></p>
+      <p class="productprice" id="price42"></p>
+      <button class="buttondesign" onclick="show(42)">Buy Item</button>
+    </div>
+  </div>
     
-    for (let i = 0; i < inventory.length; i++) {
-        rawCart.push({
-            count: inventory[i].count
-        });
+  <h2 class="heads" id="foodies">Foodies</h2>
+  <div class="deck">
+    <div class="productcard">
+      <img src = "Radon.png" alt = "Radon Medicine Bottle" width="320px" height="200px">
+      <p class="productname" id="name2"></p>
+      <p class="productprice" id="price2"></p>
+      <button class="buttondesign" onclick="show(2)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "Hot Cross Bun.png" alt = "Hot Cross Bun" width="320px" height="200px">
+      <p class="productname" id="name3"></p>
+      <p class="productprice" id="price3"></p>
+      <button class="buttondesign" onclick="show(3)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "Hamburger.png" alt = "Hamburger" width="320px" height="200px">
+      <p class="productname" id="name4"></p>
+      <p class="productprice" id="price4"></p>
+      <button class="buttondesign" onclick="show(4)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "100plus.png" alt = "100plus (24 cans)" width="320px" height="200px">
+      <p class="productname" id="name17"></p>
+      <p class="productprice" id="price17"></p>
+      <button class="buttondesign" onclick="show(17)">Buy Item</button>
+    </div>
+  </div>
+
+  <div class="deck">
+    <div class="productcard">
+      <img src = "No Image.png" alt = "Sonion Rings" width="320px" height="200px">
+      <p class="productname" id="name31"></p>
+      <p class="productprice" id="price31"></p>
+      <button class="buttondesign" onclick="show(31)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "No Image.png" alt = "Brotato Chips" width="320px" height="200px">
+      <p class="productname" id="name32"></p>
+      <p class="productprice" id="price32"></p>
+      <button class="buttondesign" onclick="show(32)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "Lockin.png" alt = "Lock In Coffee" width="320px" height="200px">
+      <p class="productname" id="name39"></p>
+      <p class="productprice" id="price39"></p>
+      <button class="buttondesign" onclick="show(39)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "Mexue.png" alt = "Me 学" width="320px" height="200px">
+      <p class="productname" id="name40"></p>
+      <p class="productprice" id="price40"></p>
+      <button class="buttondesign" onclick="show(40)">Buy Item</button>
+    </div>
+  </div>
+
+  <h2 class="heads" id="MM">Money Museum</h2>
+  <!-- 
+  REMINDER: Come up with a way to deal with this part 
+  Maybe I should add slider instead of +/- buttons? But that would need a big overhaul
+  For now I'll focus on displaying the buttons
+  -->
+  <div class="deck">
+    <div class="productcard">
+      <img src = "No Image.png" alt = "An Hour of Time" width="320px" height="200px">
+      <p class="productname" id="name5"></p>
+      <p class="productinfobutbigger" id="info5"></p>
+      <p class="productprice" id="price5"></p>
+      <input id="hoursCount" type="number" min="0" max="1000000000" value="1" step="1"
+      onkeydown="return ['Backspace', 'Delete', 'ArrowUp', 'ArrowDown', 'Tab'].includes(event.key) || /[0-9]/.test(event.key);">  
+      <div class="paymentbuttons">
+        <button class="buttondesign" onclick="buyHours()">Confirm Quantity</button>
+        <button class="buttondesign" onclick="removeProduct(5)">Remove product</button>
+      </div>    
+    </div>
+
+    <div class="productcard">
+      <img src = "Grant.png" alt = "CS Research Grant (10 USD)" width="320px" height="200px">
+      <p class="productname" id="name6"></p>
+      <p class="productinfobutbigger" id="info6"></p>
+      <p class="productprice" id="price6"></p>
+      <input id="grantCount" type="number" min="0" max="1000000000" value="1" step="1"
+      onkeydown="return ['Backspace', 'Delete', 'ArrowUp', 'ArrowDown', 'Tab'].includes(event.key) || /[0-9]/.test(event.key);">  
+      <div class="paymentbuttons">
+        <button class="buttondesign" onclick="buyGrant()">Confirm Quantity</button>
+        <button class="buttondesign" onclick="removeProduct(6)">Remove product</button>
+      </div>    
+    </div>
+
+    <div class="productcard">
+      <img src = "Altcoin.png" alt = "Random Altcoin" width="320px" height="200px">
+      <p class="productname" id="name7"></p>
+      <p class="productinfobutbigger" id="info7"></p>
+      <p class="productprice" id="price7"></p> <!-- This one was modified from stripe.html -->
+      <input id="altcoinCount" type="number" min="0" max="1000000000" value="1" step="1"
+      onkeydown="return ['Backspace', 'Delete', 'ArrowUp', 'ArrowDown', 'Tab'].includes(event.key) || /[0-9]/.test(event.key);">  
+      <div class="paymentbuttons">
+        <button class="buttondesign" onclick="buyAltcoin()">Confirm Quantity</button>
+        <button class="buttondesign" onclick="removeProduct(7)">Remove product</button>
+      </div>    
+    </div>
+
+    <div class="productcard">
+      <img src = "Altcoin.png" alt = "Random Altcoin (Short Option)" width="320px" height="200px">
+      <p class="productname" id="name11"></p>
+      <p class="productinfobutbigger" id="info11"></p>
+      <p class="productprice" id="price11"></p>
+      <input id="shortCount" type="number" min="0" max="1000000000" value="1" step="1"
+      onkeydown="return ['Backspace', 'Delete', 'ArrowUp', 'ArrowDown', 'Tab'].includes(event.key) || /[0-9]/.test(event.key);">  
+      <div class="paymentbuttons">
+        <button class="buttondesign" onclick="buyShort()">Confirm Quantity</button>
+        <button class="buttondesign" onclick="removeProduct(11)">Remove product</button>
+      </div>    
+    </div>
+  </div>
+  <div class="deck">
+    <div class="productcard">
+      <img src = "No Image.png" alt = "Vacation (1 Day)" width="320px" height="200px">
+      <p class="productname" id="name12"></p>
+      <p class="productinfobutbigger" id="info12"></p>
+      <p class="productprice" id="price12"></p>
+      <input id="vacationCount" type="number" min="0" max="1000000000" value="1" step="1"
+      onkeydown="return ['Backspace', 'Delete', 'ArrowUp', 'ArrowDown', 'Tab'].includes(event.key) || /[0-9]/.test(event.key);"> 
+      <div class="paymentbuttons">
+        <button class="buttondesign" onclick="buyVacation()">Confirm Quantity</button>
+        <button class="buttondesign" onclick="removeProduct(12)">Remove product</button>
+      </div>
+    </div>
+    
+    <div class="deck">
+    <div class="productcard">
+      <img src = "Real e-state.png" alt = "Real e-state" width="320px" height="200px">
+      <p class="productname" id="name16"></p>
+      <p class="productprice" id="price16"></p>
+      <button class="buttondesign" onclick="show(16)">Buy Item</button>
+    </div>
+  </div>
+  </div>
+
+  <script>
+    const hoursspinbox = document.getElementById("hoursCount");
+
+    function buyHours() {
+      const currentHours = Number(
+        document.getElementById("hoursCount").value
+      );
+      if(currentHours == 0) {
+        alert("If you want to buy zero, why click on it lol.");
+      } else if((currentHours + inventory[5].count) > 24) {
+        alert("... we just explained why we can't offer you more than 24 hours a day even if we wanted to...")
+      } else if(currentHours == 1) {
+        alert("Added 1 Hour to cart!");
+        inventory[5].count++;
+      } else {
+        alert("Added " + currentHours + " Hours to cart!");
+        inventory[5].count += currentHours;
+      }
     }
-    localStorage.setItem("rawCart", JSON.stringify(rawCart));
-}
 
-restoreCart();
-//End of AI-enhanced code segment
+    const grantSpinbox = document.getElementById("grantCount");
 
-
-
-function renderProducts() {
-    for(let i = 0; i < inventory.length; i++) { //Label naming format is name#, info#, price# (e.g. name1, info2, price3)
-        document.getElementById("name" + i).innerHTML = inventory[i].getName();
-        let priceDisplay = '<img src = "Custom Currency Icon.png" alt = "$" width="12px" height="19.2px"></img>' + inventory[i].getPrice();
-        document.getElementById("price" + i).innerHTML = priceDisplay;
+    function buyGrant() {
+      const currentGrant = Number(
+        document.getElementById("grantCount").value
+      );
+      if(currentGrant == 0) {
+        alert("If you want to buy zero, why click on it lol.");
+      } else if(currentGrant == 1) {
+        alert("Added a 10 USD CS Research Grant to cart!");
+        inventory[6].count++;
+      } else {
+        alert("Added " + currentGrant + " stackable 10 USD CS Research Grants to cart!");
+        inventory[6].count += currentGrant;
+      }
     }
-}
 
-function buyProduct(index) {
-    inventory[index].buy();
-}
+    const shortspinbox = document.getElementById("shortCount");
 
-function removeProduct(index) {
-    inventory[index].remove();
-}
-
-function renderReceipt() {
-    let receipt = "";
-    for(let i = 0; i < inventory.length; i++) {
-        if(inventory[i].getCount() != 0) {
-            if(receipt != "") {
-                receipt += "<br>";
-            }
-            receipt += inventory[i].getCount() + "x " + inventory[i].getName() + " (" 
-            receipt += '<img src = "Custom Currency Icon.png" alt = "$" width="12px" height="19.2px"></img>' + inventory[i].getPrice() + " each)";
-        }
+    function buyShort() {
+      const currentShort = Number(
+        document.getElementById("shortCount").value
+      );
+      if(currentShort == 0) {
+        alert("If you want to buy zero, why click on it lol.");
+      } else if(currentShort == 1) {
+        alert("Added 1 altcoin short contract to cart!");
+        inventory[11].count++;
+      } else {
+        alert("Added " + currentShort + " altcoin short contract to cart!");
+        inventory[11].count += currentShort;
+      }
     }
-    document.getElementById("receipt").innerHTML = receipt;
-}
 
-function totalBill() {
-    let totalBill = 0;
-    for(let i = 0; i < inventory.length; i++) {
-        if(inventory[i].getCount() != 0) {
-            totalBill += inventory[i].getCount() * inventory[i].getPrice();
-        }
-    }
-    document.getElementById("totalBill").innerHTML = totalBill;
-}
+    const altcoinspinbox = document.getElementById("altcoinCount");
 
-function totalBillwithIcon() {
-    let totalBillwithIcon = 0;
-    for(let i = 0; i < inventory.length; i++) {
-        if(inventory[i].getCount() != 0) {
-            totalBillwithIcon += inventory[i].getCount() * inventory[i].getPrice();
-        }
+    function buyAltcoin() {
+      const currentAltcoin = Number(
+        document.getElementById("altcoinCount").value
+      );
+      if(currentAltcoin == 0) {
+        alert("If you want to buy zero, why click on it lol.");
+      } else if(currentAltcoin == 1) {
+        alert("Added 1 altcoin to cart!");
+        inventory[7].count++;
+      } else {
+        alert("Added " + currentAltcoin + " altcoins to cart!");
+        inventory[7].count += currentAltcoin;
+      }
     }
-    totalBillwithIcon = '<img src = "Custom Currency Icon.png" alt = "$" width="12px" height="19.2px"></img>' + totalBillwithIcon.toString();
-    document.getElementById("totalBillwithIcon").innerHTML = totalBillwithIcon;
-}
 
-function reset() {
-    for(let i = 0; i < inventory.length; i++) {
-        inventory[i].count = 0;
+    function buyVacation() {
+      const currentVacation = Number(
+        document.getElementById("vacationCount").value
+      );
+      if(currentVacation == 0) {
+        alert("If you want to buy zero, why click on it lol.");
+      } else if(currentVacation == 1) {
+        alert("Added 1 day of vacation to cart! Your destination will be revealed on checkout.");
+        inventory[12].count++;
+      } else {
+        alert("Added " + currentVacation + " days of vacation to cart! Your destination will be revealed on checkout.");
+        inventory[12].count += currentVacation;
+      }
     }
-    saveCart();
-    window.location.href = 'payment.html';
-    alert("Cart has been reset!");
-}
+  </script>
 
-function goBack() {
-    saveCart();
-    window.location.href = 'index.html';
-}
+  <h2 class="heads" id="counterspell">Counterspell</h2>
+  <div class="deck">
+    <div class="productcard">
+      <img src = "Microslop.png" alt = "Microslop" width="320px" height="200px">
+      <p class="productname" id="name14"></p>
+      <p class="productprice" id="price14"></p>
+      <button class="buttondesign" onclick="show(14)">Buy Item</button>
+    </div>
 
-function confirm() {
-    let isEmpty = 1;
-    for(let i = 0; i < inventory.length; i++) {
-        if(inventory[i].getCount() != 0) {
-            isEmpty = 0;
-            break;
-        }
-    }
-    if(isEmpty == 0) {
-        saveCart();
-        window.location.href = 'stripe.html';
-    } else {
-        alert("Your cart is empty.");
-    }
-}
+    <div class="productcard">
+      <img src = "Megaslop.png" alt = "Megaslop" width="320px" height="200px">
+      <p class="productname" id="name15"></p>
+      <p class="productprice" id="price15"></p>
+      <button class="buttondesign" onclick="show(15)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "No Image.png" alt = "Ultraslop" width="320px" height="200px">
+      <p class="productname" id="name38"></p>
+      <p class="productprice" id="price38"></p>
+      <button class="buttondesign" onclick="show(38)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "oldpaper.png" alt = "Oldpaper" width="320px" height="200px">
+      <p class="productname" id="name18"></p>
+      <p class="productprice" id="price18"></p>
+      <button class="buttondesign" onclick="show(18)">Buy Item</button>
+    </div>
+  </div>
+
+  <div class="deck">
+    <div class="productcard">
+      <img src = "Google Subtracts.png" alt = "Google Subtracts" width="320px" height="200px">
+      <p class="productname" id="name19"></p>
+      <p class="productprice" id="price19"></p>
+      <button class="buttondesign" onclick="show(19)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "Blessing.png" alt = "Blessing" width="320px" height="200px">
+      <p class="productname" id="name27"></p>
+      <p class="productprice" id="price27"></p>
+      <button class="buttondesign" onclick="show(27)">Buy Item</button>
+    </div>
+  </div>
+
+  <h2 class="heads" id="flag">Flagworld</h2>
+  <div class="deck">
+    <div class="productcard">
+      <img src = "Red flag.png" alt = "Red Flag" width="320px" height="200px">
+      <p class="productname" id="name21"></p>
+      <p class="productprice" id="price21"></p>
+      <button class="buttondesign" onclick="show(21)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "White flag.png" alt = "White Flag" width="320px" height="200px">
+      <p class="productname" id="name22"></p>
+      <p class="productprice" id="price22"></p>
+      <button class="buttondesign" onclick="show(22)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "Hoover flag.png" alt = "Hoover Flag" width="320px" height="200px">
+      <p class="productname" id="name23"></p>
+      <p class="productprice" id="price23"></p>
+      <button class="buttondesign" onclick="show(23)">Buy Item</button>
+    </div>
+  </div>
+
+  <h2 class="heads" id="partner">Partnerships</h2>
+  <div class="deck">
+    <div class="productcard">
+      <img src = "No Image.png" alt = "Partner (Business Relations)" width="320px" height="200px">
+      <p class="productname" id="name28"></p>
+      <p class="productprice" id="price28"></p>
+      <button class="buttondesign" onclick="show(28)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "No Image.png" alt = "Partner (Foreign Relations)" width="320px" height="200px">
+      <p class="productname" id="name29"></p>
+      <p class="productprice" id="price29"></p>
+      <button class="buttondesign" onclick="show(29)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "No Image.png" alt = "Partner (Intimate Relations)" width="320px" height="200px">
+      <p class="productname" id="name30"></p>
+      <p class="productprice" id="price30"></p>
+      <button class="buttondesign" onclick="show(30)">Buy Item</button>
+    </div>
+  </div>
+
+  <h2 class="heads" id="wally">Wally</h2>
+  <div class="deck">
+    <div class="productcard">
+      <img src = "No Image.png" alt = "Berlin Wall" width="320px" height="200px">
+      <p class="productname" id="name33"></p>
+      <p class="productprice" id="price33"></p>
+      <button class="buttondesign" onclick="show(33)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "No Image.png" alt = "Great Wall" width="320px" height="200px">
+      <p class="productname" id="name34"></p>
+      <p class="productprice" id="price34"></p>
+      <button class="buttondesign" onclick="show(34)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "No Image.png" alt = "Great Green Wall" width="320px" height="200px">
+      <p class="productname" id="name35"></p>
+      <p class="productprice" id="price35"></p>
+      <button class="buttondesign" onclick="show(35)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "No Image.png" alt = "Great Fire Wall" width="320px" height="200px">
+      <p class="productname" id="name36"></p>
+      <p class="productprice" id="price36"></p>
+      <button class="buttondesign" onclick="show(36)">Buy Item</button>
+    </div>
+  </div>
+
+  <div class="deck">
+    <div class="productcard">
+      <img src = "No Image.png" alt = "Wall Mart" width="320px" height="200px">
+      <p class="productname" id="name37"></p>
+      <p class="productprice" id="price37"></p>
+      <button class="buttondesign" onclick="show(37)">Buy Item</button>
+    </div>
+  </div>
+
+  <h2 class="heads" id="miscellaneous">Miscellaneous</h2>
+  <div class="deck">
+    <div class="productcard">
+      <img src = "COE.png" alt = "Certificate of Entitlement" width="320px" height="200px">
+      <p class="productname" id="name8"></p>
+      <p class="productprice" id="price8"></p>
+      <button class="buttondesign" onclick="show(8)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "Kudos.png" alt = "1000 Kudos" width="320px" height="200px">
+      <p class="productname" id="name9"></p>
+      <p class="productprice" id="price9"></p>
+      <button class="buttondesign" onclick="show(9)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "Joke.png" alt = "Joke" width="320px" height="200px">
+      <p class="productname" id="name13"></p>
+      <p class="productprice" id="price13"></p>
+      <button class="buttondesign" onclick="show(13)">Buy Item</button>
+    </div>
+
+    <div class="productcard">
+      <img src = "Time Machine.png" alt = "Time Machine" width="320px" height="200px">
+      <p class="productname" id="name24"></p>
+      <p class="productprice" id="price24"></p>
+      <button class="buttondesign" onclick="show(24)">Buy Item</button>
+    </div>
+  </div>
+
+  <button class="buttondesign" onclick="checkout()">Continue to Checkout</button>
+  <script src="script.js"></script>
+  <script>renderProducts();</script>
+
+  <!-- 
+    I initially pseudocoded this (https://github.com/Yoon-Ha-Hwang/shop-interface/commit/6102c3e38b61d4c5534eb716b3a4d4e09f0d9352)
+    but even I got confused over what I wrote
+    so eventually I just asked the AI for help
+    (They still aren't entirely AI, I still made changes and checked)
+  -->
+
+  <div class="backdrop" id="popup" hidden>
+  <div class="display">
+    <!-- Close button -->
+    <button class="close" id="close" onclick="closePopup()">X</button>
+    <h2 class="font" id="namedisplay"></h2>
+    <br> <!-- This is just to make space between everything (a.k.a. aesthetic choice) -->
+    <div class="splitview">
+      <div class="container">
+        <img id="imagedisplay" src="" alt="" width="416px" height="260px"> <!-- 30% bigger -->
+      </div>
+      <div class="container">
+        <p class="font" id="descriptiondisplay"></p>
+        <p class="font" id="pricedisplay"></p>
+        <div class="changebuttons">
+          <button class="productcounter" id="increasebutton">+</button>
+          <h3 class="font" id="counter"></h3>
+          <button class="productcounter" id="decreasebutton">-</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const popup = document.querySelector("#popup");
+  popup.hidden = true;
+
+  function openPopup(x) {
+    const productname = inventory[x].getName();
+    const productdescription = inventory[x].getInfo();
+    const productprice = inventory[x].getPrice();
+
+    document.querySelector("#namedisplay").innerHTML = productname;
+    document.querySelector("#descriptiondisplay").innerHTML = productdescription;
+    
+    const imgElement = document.querySelector("#imagedisplay");
+    imgElement.src = inventory[x].getImage();
+    imgElement.alt = productname;
+
+    document.querySelector("#pricedisplay").innerHTML = `<img src="Custom Currency Icon.png" alt="$" width="15px" height="25px"> ${productprice}`;
+
+    /* I was about to put them into the <button> tag but I realised that it wouldn't work since x isn't local */
+    document.querySelector("#increasebutton").onclick = () => buyProduct(x);
+    document.querySelector("#decreasebutton").onclick = () => removeProduct(x);
+
+    updateQuantity(x);
+  }
+
+  function show(x) {
+    popup.hidden = false;
+    openPopup(x);
+  }
+
+  function closePopup() {
+    popup.hidden = true;
+  }
+
+  /* End of AI-enhanced code block */
+
+  /* This part inspired by stripe2.html */
+  const counter = document.getElementById("counter");
+
+  function updateQuantity(x) {
+    counter.innerHTML = inventory[x].getCount();
+  }
+  /* End of inspired code block */
+</script>
+  
+
+  <footer>
+    <br><br>
+    <img src = "Company Logo.png" alt="Can Tho Enterprises Pte. Ltd." width="150px" height="90px"> 
+    <br>Disclaimer: The entire website is for demonstration purposes only. Information presented might not be factually true, and are intended for entertainment. Developer is not liable for any losses arising due to the trust of information presented on this demonstration. 
+  </footer>
+</body>

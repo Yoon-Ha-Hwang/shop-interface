@@ -220,12 +220,38 @@ Sorry for bad naming conventions, I hope you understand.
     background: radial-gradient(#CC0050 0%, #CC0060 100%);
 }
 
+/* 
+This part AI enhanced (attempted: https://github.com/Yoon-Ha-Hwang/shop-interface/commit/81cae79d0b157107254581a98230c53457fd67b2) 
+Of course as usual I try to edit parts to "make it mine"
+*/
 #imagedisplay {
+    border: 5px solid transparent;
     border-radius: 20px;
-    border-image: linear-gradient(30deg, #AA0000AA 0%, #AA0000AA 16.666666%, #AA5500AA 16.666667%, #AA5500AA 33.333333%, #AAAA00AA 33.333334%, #AAAA00AA 50.000000%, #00AA00AA 50.000001%, #00AA00AA 66.666666%, #0055AAAA 66.666667%, #0055AAAA 83.333333%, #5500AAAA 83.333334%, #5500AAAA 100.000000%);
-    border-style: solid;
-    border-width: 5px;
+    background:
+        linear-gradient(white, white) padding-box,
+        /* 
+        I used 14.2857142857 = 1/7 here and calculated values by myself
+        I tried using variables like var(--onesevenths) * 2 but for some reason it didn't work out 
+        */
+        linear-gradient(
+            135deg,
+            #AA0000AA 0%,
+            #AA0000AA 14.2857142857%,
+            #AA5500AA 14.2857142858%,
+            #AA5500AA 28.5714285714%,
+            #AAAA00AA 28.5714285715%,
+            #AAAA00AA 42.8571428571%,
+            #00AA00AA 42.8571428572%,
+            #00AA00AA 57.1428571428%,
+            #0055AAAA 57.1428571429%,
+            #0055AAAA 71.4285714285%,
+            #5500AAAA 71.4285714286%,
+            #5500AAAA 85.7142857142%,
+            #AA00AAAA 85.7142857143%,
+            #AA00AAAA 100%
+        ) border-box;
 }
+/* End of AI enhanced code block */
 
 #descriptiondisplay {
     overflow: scroll;

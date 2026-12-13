@@ -19,4 +19,6 @@ While there is a feature to enter Personal Information, none of the entries are 
   Initial creation</li>
   <li><a href="https://scraps.hackclub.com/projects/599">Scraps</a>
   Added more products and accepted suggestions by Stardance reviewers</li>
+  <li><a href="https://phantom.hackclub.com/projects/6875">Phantom (to be approved)  
+  Implemented popup and further improved CSS; added more products</li>
 </ul>

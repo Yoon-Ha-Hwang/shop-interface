@@ -513,16 +513,17 @@
     <br> <!-- This is just to make space between everything (a.k.a. aesthetic choice) -->
     <div class="splitview">
       <div class="container">
-        <img id="imagedisplay" src="" alt="" width="416px" height="260px"> <!-- 30% bigger -->
+        <img id="imagedisplay" src="" alt="" width="416px" height="260px"> <!-- 30% bigger than the productcard's image -->
       </div>
       <div class="container">
         <p class="font" id="descriptiondisplay"></p>
         <p class="font" id="pricedisplay"></p>
         <small class="font" id="display">Quantity in cart:</small>
         <div class="changebuttons">
-          <button class="productcounter" id="increasebutton">+</button>
-          <h3 class="font" id="counter"></h3>
-          <button class="productcounter" id="decreasebutton">-</button>
+          <button class="productcounter" id="addOneButton" type="button">+</button>
+          <input class="font" id="counter" type="number" min="0" max="1000000000" step="1" value="0">
+          <button class="productcounter" id="removeOneButton" type="button">-</button>
+          <button class="font" id="removeAllButton" type="button">Remove all</button>
         </div>
       </div>
     </div>
@@ -547,10 +548,25 @@
 
     document.querySelector("#pricedisplay").innerHTML = `<img src="Custom Currency Icon.png" alt="$" width="15px" height="25px"> ${productprice}`;
 
-    /* I was about to put them into the <button> tag but I realised that it wouldn't work since x isn't local */
-    document.querySelector("#increasebutton").onclick = () => buyProduct(x);
-    document.querySelector("#decreasebutton").onclick = () => removeProduct(x);
+    /* I was about to put them intorealised that it wouldn't work since x isn't local */
+    document.querySelector("#addOneButton").onclick = () => addOne(x);
+    document.querySelector("#removeOneButton").onclick = () => removeOne(x);
 
+    /* This part updates the product count after typing automatically (AI enhanced) */
+    counter.oninput = () => {
+      if (counter.value !== "" && counter.validity.valid) {
+        setProductQuantity(x, Number(counter.value));
+      }
+    };
+
+    counter.onblur = () => {
+      if (counter.value === "" || !counter.validity.valid) {
+        updateQuantity(x);
+      }
+    };
+    /* End of enhanced code */
+
+    document.querySelector("#removeAllButton").onclick = () => removeProduct(x);
     updateQuantity(x);
   }
 
@@ -562,18 +578,16 @@
   function closePopup() {
     popup.hidden = true;
   }
-
   /* End of AI-enhanced code block */
 
   /* This part inspired by stripe2.html */
   const counter = document.getElementById("counter");
 
   function updateQuantity(x) {
-    counter.innerHTML = inventory[x].getCount();
+    counter.value = inventory[x].getCount();
   }
   /* End of inspired code block */
 </script>
-  
 
   <footer>
     <br><br>

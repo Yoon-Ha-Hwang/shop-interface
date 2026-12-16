@@ -11,14 +11,47 @@ body {
 }
 
 #header {
-    display:inline-block;
-    height: 20px;
+    position: sticky;
+    top: 0px;
+    z-index: 100; /* Okay, this one was initially AI-generated but now I understand what it means. But it makes sense to keep it at this value, so I won't change it */
+    min-width: 200px;
+    max-width: 200px;
+    display: inline-block;
+    min-height: 80vh;
+    max-height: 80vh;
     gap: 50px;
     padding: 10px;
     background:#DDDDDD;
-    border-radius:6px;
-    border-color: #BBBBBB;
-    text-decoration-color: transparent;
+    border: 5px solid transparent;
+    border-radius: 20px;
+    /* Adopted from #imagedisplay */
+    background:
+        linear-gradient(white, white) padding-box,
+        linear-gradient(
+            135deg,
+            #AA0000FF 0%,
+            #AA0000FF 14.2857142857%,
+            #AA5500FF 14.2857142858%,
+            #AA5500FF 28.5714285714%,
+            #AAAA00FF 28.5714285715%,
+            #AAAA00FF 42.8571428571%,
+            #00AA00FF 42.8571428572%,
+            #00AA00FF 57.1428571428%,
+            #0055AAFF 57.1428571429%,
+            #0055AAFF 71.4285714285%,
+            #5500AAFF 71.4285714286%,
+            #5500AAFF 85.7142857142%,
+            #AA00AAFF 85.7142857143%,
+            #AA00AAFF 100%
+        ) border-box;
+    border-width: 10px 0px 10px 10px;
+    /* End of adopted code */
+}
+
+#leftrightseparator {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
 }
 
 .deck {

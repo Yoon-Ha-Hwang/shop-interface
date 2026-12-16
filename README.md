@@ -21,5 +21,5 @@ While there is a feature to enter Personal Information, none of the entries are 
   Added more products and accepted suggestions by Stardance reviewers</li>
   <li><a href="https://phantom.hackclub.com/projects/6875">Phantom (to be approved)</a> 
   Implemented popup and further improved CSS; added more products</li>
-  <li><strong>Note to Phantom Reviewers: Do not approve time after Dec. 12 as those are under preparation of a reship for Voyage</strong></li>
+  <li><strong>Note to Phantom Reviewers: Do not approve time after Dec. 12 as those are under preparation of a reship for <a href="https://voyage.hackclub.com/projects/938"></strong></li>
 </ul>

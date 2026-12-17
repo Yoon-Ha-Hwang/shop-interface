@@ -441,3 +441,38 @@ function confirm() {
         alert("Your cart is empty.");
     }
 }
+
+/* So here I was working on making the borders change over time and I thought using the code from the personal website project was enough */
+
+/* 
+
+This code inspired by personal website project
+function updateTime() {
+    let ms = new Date().getMilliseconds();
+    let header = document.querySelector("#header");
+
+    if (!header) {
+        return;
+    }
+
+I thought, hey 1000 doesn't divide evenly into 6 how am I supposed to % 6 it? Until I thought out this idea instead
+    let frame = "--zero";
+
+    if (ms >= 167) {
+        frame = "--one";
+    } else if (ms >= 334) {
+        frame = "--two";
+    } else if (ms >= 500) {
+        frame = "--three";
+    } else if(ms >= 667) {
+        frame = "--four";
+    } else if (ms >= 834) {
+        frame = "--five";
+    } 
+
+    header.style.backgroundImage = `linear-gradient(white, white) padding-box, var(${frame}) border-box`;
+}
+
+setInterval(updateTime, 16);
+
+*/

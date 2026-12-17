@@ -13,7 +13,7 @@ body {
 #header {
     position: sticky;
     top: 0px;
-    z-index: 100; /* Okay, this one was initially AI-generated but now I understand what it means. But it makes sense to keep it at this value, so I won't change it */
+    z-index: 100; 
     min-width: 200px;
     max-width: 200px;
     display: inline-block;
@@ -27,25 +27,19 @@ body {
     /* Adopted from #imagedisplay */
     background:
         linear-gradient(white, white) padding-box,
-        linear-gradient(
-            135deg,
-            #AA0000FF 0%,
-            #AA0000FF 14.2857142857%,
-            #AA5500FF 14.2857142858%,
-            #AA5500FF 28.5714285714%,
-            #AAAA00FF 28.5714285715%,
-            #AAAA00FF 42.8571428571%,
-            #00AA00FF 42.8571428572%,
-            #00AA00FF 57.1428571428%,
-            #0055AAFF 57.1428571429%,
-            #0055AAFF 71.4285714285%,
-            #5500AAFF 71.4285714286%,
-            #5500AAFF 85.7142857142%,
-            #AA00AAFF 85.7142857143%,
-            #AA00AAFF 100%
-        ) border-box;
+        var(--zero) border-box;
     border-width: 10px 0px 10px 10px;
     /* End of adopted code */
+
+    --A: #FF44FF;
+    --B: #AA22FF;
+    --C: #9000FF;
+    --zero: linear-gradient(135deg, var(--A) 0%, var(--B) 20%, var(--C) 40%, var(--A) 60%, var(--B) 80%, var(--C) 100%);
+    --one: linear-gradient(135deg, var(--C) -10%, var(--A) 10%, var(--B) 30%, var(--C) 50%, var(--A) 70%, var(--B) 90%, var(--C) 110%);
+    --two: linear-gradient(135deg, var(--C) 0%, var(--A) 20%, var(--B) 40%, var(--C) 60%, var(--A) 80%, var(--B) 100%);
+    --three: linear-gradient(135deg, var(--B) -10%, var(--C) 10%, var(--A) 30%, var(--B) 50%, var(--C) 70%, var(--A) 90%, var(--B) 110%);
+    --four: linear-gradient(135deg, var(--B) 0%, var(--C) 20%, var(--A) 40%, var(--B) 60%, var(--C) 80%, var(--A) 100%);
+    --five: linear-gradient(135deg, var(--A) -10%, var(--B) 10%, var(--C) 30%, var(--A) 50%, var(--B) 70%, var(--C) 90%, var(--A) 110%);
 }
 
 #leftrightseparator {
@@ -232,8 +226,6 @@ Sorry for bad naming conventions, I hope you understand.
     font-size: small;
     background-color: #CC1818;
 }
-
-/* Cool purple gradient, saved for later: radial-gradient(#FF44FF 0%, #9000FF 100%); */
 
 .productcounter {
     max-width: 40px;

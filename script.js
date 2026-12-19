@@ -362,8 +362,13 @@ function removeOne(index) {
 
 /* This part AI enhanced */
 function setProductQuantity(index, quantity) {
+    if(index == 5 && quantity > 24) { //Hour item
+        alert("... we just explained why we can't offer you more than 24 hours a day even if we wanted to...");
+        return;
+    }
+
     if (!Number.isSafeInteger(quantity) || quantity < 0 || quantity > 1000000000) {
-        alert("Enter a whole number from 0 to 1,000,000,000.");
+        alert("Enter a whole number within 0 to 1,000,000,000.");
         return;
     }
 

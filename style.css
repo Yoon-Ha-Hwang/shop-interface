@@ -121,8 +121,8 @@ body {
     border-radius: 6px;
     border-color: #BBBBBB;
     font-size: 20px;
-    max-width: 600px;
-    min-width: 600px;
+    max-width: 90vw;
+    min-width: 90vw;
     max-height: 400px;
     min-height: 400px;
     overflow: scroll;
@@ -147,8 +147,8 @@ Sorry for bad naming conventions, I hope you understand.
     background-color: #DDDDDD;
     border-radius: 6px;
     border-color: #BBBBBB;
-    max-width: 350px;
-    min-width: 350px;
+    max-width: 90vw;
+    min-width: 90vw;
 }
 
 #remainingPrice {
@@ -177,8 +177,8 @@ Sorry for bad naming conventions, I hope you understand.
     padding: 20px;
     color: #111111;
     font-family: 'Times New Roman', Times, serif;
-    max-width: 400px;
-    min-width: 400px;
+    max-width: 90vw;
+    min-width: 90vw;
     max-height: 640px;
     min-height: 640px;
     overflow: scroll;

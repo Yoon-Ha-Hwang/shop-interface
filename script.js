@@ -308,6 +308,30 @@ const inventory = [
         3500,
         "ABCs.png"
     ),
+    new Products( //44
+        "Question (quiz show)",
+        "Am I even allowed to sell this?",
+        90000,
+        "QuestionQuiz.png"
+    ),
+    new Products( //45
+        "Question (homework)",
+        "But it's the same one from the quiz show!",
+        1,
+        "QuestionHomework.png"
+    ),
+    new Products( //46
+        "Halloween costume (U.S. Edition)",
+        "Unfortunately it doesn't work outside the U.S.<br><br>Although I really do wonder, how does a car run on 87 fuel?",
+        22,
+        "No Image.png"
+    ),
+    new Products( //47
+        "Halloween costume (International)",
+        "Unfortunately it doesn't work in the U.S.",
+        22,
+        "No Image.png"
+    )
 ];
 
 //Start of AI-enhanced code segment

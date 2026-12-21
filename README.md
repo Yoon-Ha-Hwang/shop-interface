@@ -19,7 +19,8 @@ While there is a feature to enter Personal Information, none of the entries are 
   Initial creation</li>
   <li><a href="https://scraps.hackclub.com/projects/599">Scraps</a>
   Added more products and accepted suggestions by Stardance reviewers</li>
-  <li><a href="https://phantom.hackclub.com/projects/6875">Phantom (to be approved)</a> 
+  <li><a href="https://phantom.hackclub.com/projects/6875">Phantom</a> 
   Implemented popup and further improved CSS; added more products</li>
-  <li><strong>Note to Phantom Reviewers: Do not approve time after Dec. 12 as those are under preparation of a reship for <a href="https://voyage.hackclub.com/projects/938"></strong></li>
+  <li><a href="https://voyage.hackclub.com/projects/938">Voyage</a>
+  Moved "Skip to section" to the right, reduced spaghetti code on index.html, +/- or type to increase quantity in cart</li>
 </ul>

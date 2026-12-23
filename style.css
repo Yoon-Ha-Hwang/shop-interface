@@ -54,6 +54,7 @@ body {
     background-color: #EEEEEE;
     border-radius: 10px;
     border-color: #AAAAAA;
+    border-width: 2px solid;
 }
 
 .productcard { 
@@ -65,6 +66,7 @@ body {
     flex-direction: column;
     background-color: #DDDDDD;
     border-color: #FFFFFF;
+    border-width: 2px solid;
     border-radius: 10px;
 }
 
@@ -96,6 +98,7 @@ body {
     font-weight: 700;
     max-width: 300px;
     min-width: 300px;
+    overflow: clip;
 }
 
 .productprice {
@@ -111,8 +114,9 @@ body {
     width: 100px;
     height: 50px;
     background:#DDDDDD;
-    border-radius:6px;
-    border-color: #BBBBBB;
+    border-radius: 6px;
+    border-color: #555555;
+    border-width: 2px solid;
 }
 
 .receiptdesign {
@@ -120,6 +124,7 @@ body {
     background-color: #DDDDDD;
     border-radius: 6px;
     border-color: #BBBBBB;
+    border-width: 2px solid;
     font-size: 20px;
     max-width: 90vw;
     min-width: 90vw;
@@ -147,6 +152,7 @@ Sorry for bad naming conventions, I hope you understand.
     background-color: #DDDDDD;
     border-radius: 6px;
     border-color: #BBBBBB;
+    border-width: 2px solid;
     max-width: 90vw;
     min-width: 90vw;
 }
@@ -172,7 +178,8 @@ Sorry for bad naming conventions, I hope you understand.
 
 .checkoutresult {
     background-color: #DDDDDD;
-    border-color: #BBBBBB;
+    border-color: #AAAAAA;
+    border-width: 2px solid;
     border-radius: 40px;
     padding: 20px;
     color: #111111;
@@ -211,6 +218,8 @@ Sorry for bad naming conventions, I hope you understand.
     background-color: #FFFFFF;
     border-radius: 10px;
     overflow: scroll;
+    border-color: #AAAAAA;
+    border-width: 2px solid;
 }
 
 .close {
@@ -225,6 +234,8 @@ Sorry for bad naming conventions, I hope you understand.
     text-align: center;
     font-size: small;
     background-color: #CC1818;
+    border-color: #660606;
+    border-width: 2px solid;
 }
 
 .productcounter {
@@ -356,3 +367,14 @@ I started to use descriptive names now
     align-items: center;
     justify-content: center; 
 }
+
+.sidebuttondesign {
+    display:inline-block;
+    width: 150px;
+    height: 30px;
+    text-align: center;
+    background:#DDDDDD;
+    border-radius: 6px;
+    border-color: #333333;
+    border-width: 2px solid;
+}  

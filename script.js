@@ -42,7 +42,7 @@ class Products {
     }
 }
 
-//Reminder, this is name-info-price
+//Reminder, this is name-info-price-image
 const inventory = [ 
     new Products( //0
         "Vibe Coding OS (1 year licence)",
